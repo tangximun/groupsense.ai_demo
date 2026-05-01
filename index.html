@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GroupSense AI turns invisible group assignment collaboration into visible structure with task tracking, role analysis, risk detection, and final contribution reports.">
+    <title>GroupSense AI | Public Demo</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="public-hero">
+      <nav class="public-nav" aria-label="Main">
+        <a class="public-brand" href="#top">
+<img src="./groupsense-logo.png" alt="GroupSense AI logo">
+          <span>GroupSense AI</span>
+        </a>
+        <div class="public-links">
+          <a href="#demo" data-i18n="navDemo">Demo</a>
+          <a href="#how" data-i18n="navHow">How it works</a>
+          <a href="#demo" class="nav-cta" data-i18n="navTry">Try it</a>
+        </div>
+      </nav>
+
+      <div id="top" class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="publicEyebrow">Public interactive demo</p>
+          <h1 data-i18n="publicHeadline">GroupSense AI</h1>
+          <p class="hero-subtitle" data-i18n="publicSubtitle">A collaboration behavior analysis system for group assignments. It turns chat, docs, and meeting signals into visible tasks, roles, risks, and final reflection evidence.</p>
+          <div class="hero-actions">
+            <a href="#demo" class="primary-link" data-i18n="publicTryDemo">Open live demo</a>
+            <button id="heroSimulateBtn" class="ghost-btn" data-i18n="publicRunSimulation">Run simulation</button>
+          </div>
+          <div class="value-row" aria-label="Core values">
+            <span data-i18n="valueFair">Fair</span>
+            <span data-i18n="valueTransparent">Transparent</span>
+            <span data-i18n="valueImprovable">Improvable</span>
+          </div>
+        </div>
+        <div class="hero-logo-card">
+          <img src="./groupsense-logo.png" alt="GroupSense AI logo">
+        </div>
+      </div>
+    </header>
+
+    <section id="demo" class="demo-section" aria-label="Interactive demo">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img class="brand-logo" src="./groupsense-logo.png">
+          <div>
+            <h1>GroupSense AI</h1>
+            <p data-i18n="tagline">Collaboration behavior analysis for group assignments</p>
+          </div>
+        </div>
+
+        <div class="language-switch" aria-label="Language">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="zh">华语</button>
+        </div>
+
+        <section class="panel">
+          <div class="panel-title">
+            <span data-i18n="teamRoles">Live Team Roles</span>
+            <small data-i18n="realTime">Real-time</small>
+          </div>
+          <div id="memberList" class="member-list"><article class="empty-state"><p>No group detected yet. Run simulation or import chat to identify members.</p></article></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <span data-i18n="riskRadar">Risk Radar</span>
+            <small>AI</small>
+          </div>
+          <div id="riskList" class="risk-list"><article class="empty-state"><p>No risks detected yet.</p></article></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <span data-i18n="roleLibrary">Role Library</span>
+            <small>9</small>
+          </div>
+          <div id="roleLibrary" class="role-library">
+    <div class="role-item">
+      <span>Leader/Driver</span>
+      <span class="role-tag leader">leader</span>
+    </div>
+  
+    <div class="role-item">
+      <span>Foil/Opposite</span>
+      <span class="role-tag foil">foil</span>
+    </div>
+  
+    <div class="role-item">
+      <span>Intellectual/Expert</span>
+      <span class="role-tag expert">expert</span>
+    </div>
+  
+    <div class="role-item">
+      <span>Wildcard/Jester</span>
+      <span class="role-tag wildcard">wildcard</span>
+    </div>
+  
+    <div class="role-item">
+      <span>Heart/Caregiver</span>
+      <span class="role-tag heart">heart</span>
+    </div>
+  
+    <div class="role-item">
+      <span>Diplomat/Mediator</span>
+      <span class="role-tag diplomat">diplomat</span>
+    </div>
+  
+    <div class="role-item">
+      <span>Naysayer/Skeptic</span>
+      <span class="role-tag skeptic">skeptic</span>
+    </div>
+  
+    <div class="role-item">
+      <span>Builder</span>
+      <span class="role-tag builder">builder</span>
+    </div>
+  
+    <div class="role-item">
+      <span>Passive</span>
+      <span class="role-tag passive">passive</span>
+    </div>
+  </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <h2 data-i18n="projectName">BUS203 Research Assignment</h2>
+            <p data-i18n="projectMeta">Tencent Docs + Meeting + WeChat/QQ group simulation</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="importBtn" class="ghost-btn" data-i18n="importChat">Import Chat</button>
+            <button id="simulateBtn" class="primary-btn" data-i18n="runSimulation">Run Simulation</button>
+            <button id="finishBtn" class="ghost-btn" data-i18n="confirmComplete">Confirm Complete</button>
+            <button id="reportBtn" class="dark-btn" data-i18n="generateReport">Generate Report</button>
+          </div>
+        </header>
+
+        <section class="grid">
+          <div class="chat-column">
+            <div class="section-head">
+              <div>
+                <h3 data-i18n="chatTitle">Group Chat</h3>
+                <p data-i18n="chatSubtitle">AI quietly turns chat promises into structure</p>
+              </div>
+              <div class="status-pill">
+                <span class="pulse"></span>
+                <span data-i18n="aiWatching">AI observing</span>
+              </div>
+            </div>
+            <div id="chatStream" class="chat-stream"><article class="empty-state chat-empty"><p>Waiting for group conversation. Run simulation or import chat to start analysis.</p></article></div>
+            <form id="chatForm" class="chat-form">
+              <select id="senderSelect" aria-label="Sender" disabled=""></select>
+              <input id="chatInput" type="text" data-i18n-placeholder="chatPlaceholder" placeholder="Type: I can do the conclusion by tonight" disabled="">
+              <button type="submit" class="send-btn" data-i18n="send" disabled="">Send</button>
+            </form>
+          </div>
+
+          <div class="insight-column">
+            <section class="panel task-panel">
+              <div class="section-head compact">
+                <div>
+                  <h3 data-i18n="tasksTitle">Task Board</h3>
+                  <p data-i18n="tasksSubtitle">Promises become responsibilities</p>
+                </div>
+              </div>
+              <div id="taskBoard" class="task-board"><article class="empty-state"><p>No tasks detected yet.</p></article></div>
+            </section>
+
+            <section class="panel signal-panel">
+              <div class="section-head compact">
+                <div>
+                  <h3 data-i18n="signalsTitle">Conversation Signals</h3>
+                  <p data-i18n="signalsSubtitle">AI detects commitment, support, ideas, delay, and pressure</p>
+                </div>
+              </div>
+              <div id="signalList" class="signal-list"><article class="empty-state"><p>No conversation signals yet. Send a message or import chat history.</p></article></div>
+            </section>
+
+            <section class="panel activity-panel">
+              <div class="tabs" role="tablist">
+                <button class="tab active" data-tab="docs" data-i18n="docsTab">Docs</button>
+                <button class="tab" data-tab="meeting" data-i18n="meetingTab">Meeting</button>
+                <button class="tab" data-tab="completion" data-i18n="completionTab">Completion</button>
+              </div>
+
+              <div id="docsTab" class="tab-page active">
+                <div class="upload-row">
+                  <label class="file-drop">
+                    <input id="videoInput" type="file" accept="video/*">
+                    <span data-i18n="importVideo">Import meeting video</span>
+                  </label>
+                  <button id="analyzeBtn" class="ghost-btn" data-i18n="analyzeDemo">Analyze Demo Data</button>
+                </div>
+                <div id="docList" class="activity-list"><article class="empty-state"><p>No document activity yet.</p></article></div>
+              </div>
+
+              <div id="meetingTab" class="tab-page">
+                <div id="meetingList" class="activity-list"><article class="empty-state"><p>No meeting activity yet.</p></article></div>
+              </div>
+
+              <div id="completionTab" class="tab-page">
+                <p class="completion-note" data-i18n="completionNote">The final report unlocks after every member confirms the assignment is complete.</p>
+                <div id="completionList" class="completion-list"><article class="empty-state"><p>No members to confirm yet.</p></article></div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+    </section>
+
+    <section id="how" class="public-section">
+      <div class="section-copy">
+        <p class="eyebrow" data-i18n="howEyebrow">Product logic</p>
+        <h2 data-i18n="howTitle">From messy teamwork to visible collaboration evidence</h2>
+      </div>
+      <div class="public-cards">
+        <article>
+          <strong data-i18n="inputTitle">Input</strong>
+          <p data-i18n="inputBody">Group chat, shared documents, meeting discussion, deadlines, and completion confirmations.</p>
+        </article>
+        <article>
+          <strong data-i18n="aiTitle">AI Understanding</strong>
+          <p data-i18n="aiBody">Detects commitments, support, ideas, blockers, risk, contribution type, and live team roles.</p>
+        </article>
+        <article>
+          <strong data-i18n="outputTitle">Output</strong>
+          <p data-i18n="outputBody">Task board, risk radar, role labels, conversation signals, and a final contribution report.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="public-footer">
+      <span>GroupSense AI</span>
+      <span data-i18n="footerText">Turns invisible collaboration into visible structure.</span>
+    </footer>
+
+    <dialog id="reportDialog" class="report-dialog">
+      <div class="report-header">
+        <div>
+          <h2 data-i18n="reportTitle">Final Contribution Report</h2>
+          <p data-i18n="reportSubtitle">No score. Evidence-based strengths, weaknesses, and suggestions.</p>
+        </div>
+        <button id="closeReport" class="icon-btn" aria-label="Close">×</button>
+      </div>
+      <div class="report-summary">
+        <div>
+          <strong data-i18n="systemEssence">Product essence</strong>
+          <p data-i18n="essenceText">Turns invisible collaboration into visible structure, making teamwork fair, accountable, and improvable.</p>
+        </div>
+        <div>
+          <strong data-i18n="usedFor">Used for</strong>
+          <p data-i18n="usedForText">Self reflection, peer evaluation, and teacher reference.</p>
+        </div>
+      </div>
+      <div id="reportContent" class="report-content"><article class="empty-state"><p>No contribution report yet. Add conversation data first.</p></article></div>
+    </dialog>
+
+    <dialog id="importDialog" class="import-dialog">
+      <div class="report-header">
+        <div>
+          <h2 data-i18n="importTitle">Import Conversation</h2>
+          <p data-i18n="importSubtitle">Paste WeChat/QQ style lines. Example: Alicia: I will do slides by Friday.</p>
+        </div>
+        <button id="closeImport" class="icon-btn" aria-label="Close">×</button>
+      </div>
+      <div class="import-body">
+        <textarea id="importText" data-i18n-placeholder="importPlaceholder" placeholder="Alicia: I can do method by Friday
+Ben: Why is the conclusion not finished?
+Chloe: No worries, I support you."></textarea>
+        <div class="import-actions">
+          <button id="sampleImportBtn" class="ghost-btn" data-i18n="loadSample">Load Sample</button>
+          <button id="processImportBtn" class="primary-btn" data-i18n="processImport">Analyze Conversation</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="./app.js"></script>
+  
+
+</body></html>
